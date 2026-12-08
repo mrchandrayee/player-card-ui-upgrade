@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9ebdc2"/><stop offset=".55" stop-color="#d7d8c9"/><stop offset="1" stop-color="#f1d6ad"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#78999b"/><stop offset="1" stop-color="#294b57"/></linearGradient>
+ <linearGradient id="mount" x2="0" y2="1"><stop stop-color="#526c6d"/><stop offset="1" stop-color="#273f48"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#sky)"/>
+<circle cx="210" cy="95" r="35" fill="#f5e5c5" opacity=".8"/>
+<path d="M0 175 72 82l47 65 49-78 90 112 42-53v80H0Z" fill="#667d7b"/>
+<path d="m0 184 72-102 47 65 49-78 90 112-47-39-43 19-48-37-46 48-42-13Z" fill="url(#mount)"/>
+<path d="M0 183q68-14 128 0t172-1v118H0Z" fill="url(#water)"/>
+<path d="M0 205q70-9 143 2t157-1M0 230q80-7 150 3t150-2M0 261q70-5 150 2t150-2" stroke="#d6d8c7" stroke-width="3" opacity=".38" fill="none"/>
+<path d="M0 177q40-15 81-3t86 0 133 1" stroke="#e6d8bd" stroke-width="4" opacity=".7" fill="none"/>
+</svg>

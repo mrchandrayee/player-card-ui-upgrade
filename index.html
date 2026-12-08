@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7fb">
+  <title>Player Card UI Upgrade</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-heading">
+      <h1>PLAYER CARD UI UPGRADE</h1>
+      <p>HTML | CSS | JS</p>
+    </header>
+
+    <section class="player-section">
+      <div class="section-label basic-label">BASIC PLAYER CARD UI</div>
+      <article class="basic-player player" data-player="basic">
+        <img class="player-cover" src="assets/mountain-lake.svg" alt="Mountain lake at sunrise">
+        <div class="player-info">
+          <h2>Ease into Sleep</h2>
+          <p>Meditation <span></span> 5 Min</p>
+        </div>
+        <button class="play-btn basic-play" type="button" aria-label="Play meditation" aria-pressed="false">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span class="pause-icon" aria-hidden="true">Ⅱ</span>
+        </button>
+      </article>
+
+      <div class="section-label premium-label">PREMIUM PLAYER CARD UI</div>
+      <article class="premium-player player" data-player="premium">
+        <div class="cover-shell">
+          <img class="player-cover" src="assets/mountain-lake.svg" alt="Mountain lake at sunrise">
+        </div>
+        <div class="player-info">
+          <h2>Ease into Sleep</h2>
+          <p>Meditation <span></span> 5 Min</p>
+        </div>
+        <button class="play-btn premium-play" type="button" aria-label="Play meditation" aria-pressed="false">
+          <span class="progress-ring" aria-hidden="true"></span>
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span class="pause-icon" aria-hidden="true">Ⅱ</span>
+        </button>
+      </article>
+      <p class="playback-status" role="status" aria-live="polite">Choose either player to start the meditation.</p>
+    </section>
+
+    <section class="code-showcase" aria-label="Code snippets">
+      <div class="code-window">
+        <div class="window-title"><i></i><i></i><i></i><span>HTML</span></div>
+        <pre><code>&lt;div class="player-info"&gt;
+  &lt;h2&gt;Ease into Sleep&lt;/h2&gt;
+  &lt;p&gt;Meditation &lt;span&gt;|&lt;/span&gt; 5 Min&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;button class="play-btn premium-play"
+  aria-label="Play meditation"
+  aria-pressed="false"&gt;
+  &lt;span class="progress-ring"&gt;&lt;/span&gt;
+  &lt;span class="play-icon"&gt;▶&lt;/span&gt;
+  &lt;span class="pause-icon"&gt;Ⅱ&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+      </div>
+      <div class="code-window">
+        <div class="window-title"><i></i><i></i><i></i><span>CSS</span></div>
+        <pre><code>.premium-player {
+  background: linear-gradient(135deg,
+    #ffffffed 0%, #f4f2ffbd 45%,
+    #ffffffc9 100%);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.premium-player:hover .cover-shell {
+  transform: rotate(-6deg);
+  box-shadow: 0 2px 3px #fff inset,
+    0 -3px 5px #a7a0c533 inset,
+    5px 10px 18px #858ba544,
+    -4px -4px 14px #ffffff;
+}
+
+.premium-play.is-playing .progress-ring {
+  background: conic-gradient(from -90deg,
+    #7434ff var(--progress, 6%),
+    #d7c8ff var(--progress, 6%),
+    #ffffffa8 0%);
+}</code></pre>
+      </div>
+      <div class="code-window js-window">
+        <div class="window-title"><i></i><i></i><i></i><span>JavaScript</span></div>
+        <pre><code>players.forEach(player =&gt; {
+  const button = player.querySelector(".play-btn");
+  button.addEventListener("click", () =&gt; {
+    if (activePlayer === player) {
+      togglePlayback();
+    } else {
+      playPlayer(player);
+    }
+  });
+});</code></pre>
+      </div>
+    </section>
+    <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+  </main>
+  <audio id="meditationAudio" preload="none" loop
+    src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+  <script src="js/app.js"></script>
+</body>
+</html>
